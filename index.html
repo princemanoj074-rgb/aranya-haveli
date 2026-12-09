@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aranya Haveli – Book your stay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#EDF2F1;--surface:#fff;--ink:#16292E;--mute:#5B6E72;--teal:#0B3C49;--teal2:#145466;--brass:#C9A35B;--line:#D5DFDD;--on-teal:#F2F6F5;--shadow:0 14px 40px rgba(11,60,73,.14);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1A1E;--surface:#10272D;--ink:#E8EFEE;--mute:#9DB1B4;--teal:#0B3C49;--line:#1F3A41;--shadow:0 14px 40px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0A1A1E;--surface:#10272D;--ink:#E8EFEE;--mute:#9DB1B4;--line:#1F3A41;--shadow:0 14px 40px rgba(0,0,0,.4)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;margin:0;line-height:1.15}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px;max-width:1100px;margin:0 auto;left:0;right:0;color:var(--on-teal)}
+.logo{font-family:'Bodoni Moda',serif;font-size:22px;letter-spacing:.5px}
+nav a{color:var(--on-teal);text-decoration:none;font-weight:500;font-size:15px;border:1px solid rgba(255,255,255,.4);padding:8px 16px;border-radius:99px}
+.hero{background:radial-gradient(120% 90% at 80% 0%,#1B6B7E 0,var(--teal) 55%,#072A33 100%);color:var(--on-teal);padding:130px 0 120px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(38px,7vw,76px);max-width:11ch}
+.hero p{max-width:44ch;color:#C5D6D8;font-size:18px;margin:18px 0 0}
+.arches{position:absolute;right:-20px;bottom:0;width:min(560px,70%);opacity:.9;pointer-events:none}
+.search{position:relative;z-index:3;margin:-64px auto 0;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;max-width:1060px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;min-height:48px;padding:0 22px;cursor:pointer;background:var(--brass);color:#1B1405;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+section{padding:64px 0 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.head h2{font-size:clamp(28px,4vw,40px)}
+.head p{color:var(--mute);margin:6px 0 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 16px;border-radius:99px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--teal);color:var(--on-teal);border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:var(--surface);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card svg{display:block;width:100%;height:190px}
+.cb{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cb h3{font-size:26px}
+.cb p{margin:0;color:var(--mute);font-size:15px}
+.am{display:flex;gap:8px;flex-wrap:wrap}
+.am span{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 11px}
+.row{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:auto;padding-top:10px}
+.price{font-family:'Bodoni Moda',serif;font-size:28px}
+.price small{font:400 14px 'DM Sans';color:var(--mute)}
+.tot{font-size:13px;color:var(--mute)}
+.sold{opacity:.6}
+.sold .btn{background:var(--line);color:var(--mute);cursor:not-allowed}
+.empty{padding:40px;text-align:center;color:var(--mute);background:var(--surface);border-radius:20px;border:1px dashed var(--line)}
+.bk{background:var(--surface);border-radius:16px;padding:18px 20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;border:1px solid var(--line);margin-bottom:12px}
+.bk b{font-family:'Bodoni Moda',serif;font-size:20px;font-weight:500}
+.bk .id{color:var(--brass);font-weight:600}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.perks div{padding-top:16px;border-top:2px solid var(--brass)}
+.perks h3{font-size:22px;margin-bottom:6px}.perks p{margin:0;color:var(--mute)}
+footer{margin-top:72px;background:var(--teal);color:#C5D6D8;padding:36px 0;text-align:center;font-size:14px}
+dialog{border:0;border-radius:22px;padding:0;width:min(480px,calc(100% - 24px));background:var(--surface);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(5,20,25,.6);backdrop-filter:blur(3px)}
+.m{padding:26px}
+.m h3{font-size:28px;margin-bottom:4px}
+.sum{background:var(--bg);border-radius:14px;padding:14px 16px;margin:14px 0;font-size:15px;display:grid;gap:4px}
+.sum div{display:flex;justify-content:space-between}
+.f{display:grid;gap:12px}
+.err{color:#B3261E;font-size:13px;min-height:18px;margin:6px 0 0}
+.acts{display:flex;gap:10px;margin-top:14px}.acts .btn{flex:1}
+.ok{text-align:center}.ok .tick{width:64px;height:64px;border-radius:50%;background:var(--brass);color:#1B1405;display:grid;place-items:center;font-size:32px;margin:0 auto 14px;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--teal);color:var(--on-teal);padding:12px 20px;border-radius:99px;opacity:0;transition:.3s;z-index:20;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:820px){.search{grid-template-columns:1fr 1fr;margin:-50px 16px 0}#lf{grid-template-columns:1fr!important}.search .btn{grid-column:1/-1}.grid,.perks{grid-template-columns:1fr}.hero{padding:110px 0 100px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav><div class="logo">Aranya Haveli</div><a href="#trips">My bookings</a></nav>
+  <svg class="arches" viewBox="0 0 560 300" aria-hidden="true"><g fill="none" stroke="#C9A35B" stroke-width="1.5" opacity=".7"><path d="M20 300V150a60 60 0 0 1 120 0v150M160 300V120a80 80 0 0 1 160 0v180M340 300V150a60 60 0 0 1 120 0v150"/><path d="M190 300V125a50 50 0 0 1 100 0v175" opacity=".6"/></g><circle cx="470" cy="60" r="26" fill="#C9A35B" opacity=".85"/></svg>
+  <div class="wrap"><h1>Stay where the evenings glow.</h1><p>A heritage haveli with four hand-finished rooms, a courtyard pool and breakfast served under the arches.</p></div>
+</header>
+
+<form class="search wrap" id="sf" aria-label="Search rooms">
+  <div><label for="ci">Check-in</label><input type="date" id="ci" required></div>
+  <div><label for="co">Check-out</label><input type="date" id="co" required></div>
+  <div><label for="gu">Guests</label><select id="gu"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+  <button class="btn" type="submit">Check availability</button>
+</form>
+
+<main class="wrap">
+  <section id="rooms">
+    <div class="head"><div><h2>Choose your room</h2><p id="sub"></p></div>
+      <div class="chips" id="chips" role="group" aria-label="Filter rooms"></div></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="trips">
+    <div class="head"><div><h2>My bookings</h2><p>Your bookings are stored on our server. Use your booking ID and phone to find one on another device.</p></div></div>
+    <div id="bks"></div>
+    <form id="lf" class="search" style="margin:18px 0 0;grid-template-columns:1fr 1fr auto" aria-label="Find a booking"><div><label for="lid">Booking ID</label><input id="lid" required placeholder="AH1A2B3C"></div><div><label for="lph">Phone</label><input id="lph" type="tel" inputmode="tel" required></div><button class="btn" type="submit">Find booking</button></form>
+  </section>
+
+  <section>
+    <div class="perks">
+      <div><h3>Free cancellation</h3><p>Cancel any booking from this page before check-in.</p></div>
+      <div><h3>Breakfast included</h3><p>Dosa, filter coffee and fresh fruit in the courtyard.</p></div>
+      <div><h3>Airport pickup</h3><p>Ask at check-in and we will arrange a car.</p></div>
+    </div>
+  </section>
+</main>
+<footer>Aranya Haveli · Student project. No payment is taken.</footer>
+
+<dialog id="dlg"><div class="m" id="dm"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const ROOMS=[
+{id:"gar",name:"Garden Room",type:"Standard",cap:2,price:6500,desc:"Quiet room opening onto the mango garden, with a cane daybed.",am:["King bed","Garden view","Rain shower"],c:["#2E7D6B","#9ED1B8"]},
+{id:"sea",name:"Lake View Suite",type:"Suite",cap:3,price:12000,desc:"Corner suite with a private balcony facing the lake at sunset.",am:["Balcony","Lake view","Bathtub"],c:["#145466","#7CC0CF"]},
+{id:"fam",name:"Courtyard Villa",type:"Villa",cap:6,price:19500,desc:"Two bedrooms around a private courtyard with a plunge pool.",am:["2 bedrooms","Plunge pool","Kitchenette"],c:["#7A4B2A","#E3B77C"]},
+{id:"roy",name:"Royal Heritage Suite",type:"Suite",cap:4,price:24000,desc:"Our grandest suite with carved teak, a sitting room and a butler.",am:["Butler","Sitting room","Teak interiors"],c:["#4A2B5F","#C9A6E0"]}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let db=null,live=false;
+const fmt=n=>"₹"+n.toLocaleString("en-IN");
+const iso=d=>d.toISOString().slice(0,10);
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const nights=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const pretty=s=>new Date(s+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+const mine=()=>{try{return JSON.parse(localStorage.getItem("ah_mine")||"[]")}catch(e){return[]}};
+const setMine=l=>{try{localStorage.setItem("ah_mine",JSON.stringify(l))}catch(e){}};
+let bookings=[],busy=[];
+async function api(path,opt){const r=await fetch(path,Object.assign({headers:{"Content-Type":"application/json"}},opt));const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong.");return j}
+async function refresh(){try{busy=(await api("/api/availability")).busy;const m=mine();bookings=m.length?(await api("/api/bookings/lookup",{method:"POST",body:JSON.stringify({items:m})})).bookings:[]}catch(e){toast("Cannot reach the server.")}render()}
+let filter="All";
+const today=new Date();
+$("#ci").min=iso(today);$("#ci").value=iso(add(today,1));$("#co").value=iso(add(today,3));
+
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2400)}
+function taken(rid,a,b){return busy.some(k=>k.room===rid&&a<k.out&&b>k.in)}
+function art(r){return `<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${r.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${r.c[0]}"/><stop offset="1" stop-color="${r.c[1]}"/></linearGradient></defs><rect width="400" height="190" fill="url(#g${r.id})"/><circle cx="310" cy="58" r="24" fill="#fff" opacity=".55"/><g fill="#fff" opacity=".2"><path d="M40 190V100a45 45 0 0 1 90 0v90z"/><path d="M150 190V80a60 60 0 0 1 120 0v110z"/><path d="M290 190V110a40 40 0 0 1 80 0v80z"/></g><g fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"><path d="M165 190V82a45 45 0 0 1 90 0v108"/></g></svg>`}
+
+function validDates(){const a=$("#ci").value,b=$("#co").value;return a&&b&&nights(a,b)>0}
+function render(){
+  const a=$("#ci").value,b=$("#co").value,g=+$("#gu").value,ok=validDates(),n=ok?nights(a,b):0;
+  $("#sub").textContent=ok?`${pretty(a)} to ${pretty(b)} · ${n} night${n>1?"s":""} · ${g} guest${g>1?"s":""}`:"Check-out must be after check-in.";
+  const types=["All",...new Set(ROOMS.map(r=>r.type))];
+  $("#chips").innerHTML=types.map(t=>`<button class="chip" aria-pressed="${t===filter}" data-t="${t}">${t}</button>`).join("");
+  const list=ROOMS.filter(r=>filter==="All"||r.type===filter);
+  $("#grid").innerHTML=list.length?list.map(r=>{
+    const fit=r.cap>=g,busy=ok&&taken(r.id,a,b),dis=!ok||!fit||busy;
+    const note=!fit?`Sleeps up to ${r.cap}`:busy?"Booked for these dates":ok?`${fmt(r.price*n)} for ${n} night${n>1?"s":""}`:"Pick valid dates";
+    return `<article class="card ${dis?"sold":""}">${art(r)}<div class="cb"><h3>${r.name}</h3><p>${r.desc}</p><div class="am">${r.am.map(x=>`<span>${x}</span>`).join("")}</div>
+    <div class="row"><div><div class="price">${fmt(r.price)} <small>/ night</small></div><div class="tot">${note}</div></div><button class="btn" data-b="${r.id}" ${dis?"disabled":""}>${dis?"Unavailable":"Book room"}</button></div></div></article>`}).join(""):`<div class="empty">No rooms in this category.</div>`;
+  $("#bks").innerHTML=bookings.length?bookings.filter(k=>ROOMS.some(x=>x.id===k.room)).slice().reverse().map(k=>{const r=ROOMS.find(x=>x.id===k.room);return `<div class="bk"><div><b>${r.name}</b><div class="tot">${pretty(k.in)} to ${pretty(k.out)} · ${k.guests} guest${k.guests>1?"s":""} · ${fmt(k.total)}</div><div class="tot">${esc(k.name)} · <span class="id">${esc(k.id)}</span></div></div><button class="btn ghost" data-x="${esc(k.id)}">Cancel booking</button></div>`}).join(""):`<div class="empty">No bookings yet. Pick a room above to make your first one.</div>`;
+}
+
+function openBook(rid){
+  const r=ROOMS.find(x=>x.id===rid),a=$("#ci").value,b=$("#co").value,g=+$("#gu").value,n=nights(a,b),sub=r.price*n,tax=Math.round(sub*.12);
+  $("#dm").innerHTML=`<h3>${r.name}</h3><div class="tot">${pretty(a)} to ${pretty(b)} · ${g} guest${g>1?"s":""}</div>
+  <div class="sum"><div><span>${fmt(r.price)} × ${n} night${n>1?"s":""}</span><span>${fmt(sub)}</span></div><div><span>Taxes (12%)</span><span>${fmt(tax)}</span></div><div><b>Total</b><b>${fmt(sub+tax)}</b></div></div>
+  <div class="f"><div><label for="nm">Full name</label><input id="nm" autocomplete="name"></div><div><label for="ph">Phone</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel"></div><div><label for="em">Email</label><input id="em" type="email" autocomplete="email"></div></div>
+  <p class="err" id="er" role="alert"></p>
+  <div class="acts"><button class="btn ghost" data-close>Close</button><button class="btn" id="cf">Confirm booking</button></div>`;
+  $("#dlg").showModal();
+  $("#cf").onclick=async()=>{
+    const nm=$("#nm").value.trim(),ph=$("#ph").value.replace(/\D/g,""),em=$("#em").value.trim();
+    if(nm.length<2)return $("#er").textContent="Enter your full name.";
+    if(ph.length<10)return $("#er").textContent="Enter a 10-digit phone number.";
+    if(!/^\S+@\S+\.\S+$/.test(em))return $("#er").textContent="Enter a valid email address.";
+    $("#cf").disabled=true;
+    let k;
+    try{k=(await api("/api/bookings",{method:"POST",body:JSON.stringify({room:rid,in:a,out:b,guests:g,name:nm,phone:ph,email:em})})).booking}
+    catch(e){$("#cf").disabled=false;$("#er").textContent=e.message;refresh();return}
+    setMine([...mine(),{id:k.id,phone:ph}]);await refresh();
+    $("#dm").innerHTML=`<div class="ok"><div class="tick">✓</div><h3>You're booked, ${esc(nm.split(" ")[0])}.</h3><p class="tot">Booking ID <b class="id" style="color:var(--brass)">${k.id}</b><br>${r.name} · ${pretty(a)} to ${pretty(b)}<br>Total ${fmt(k.total)}, pay at the hotel.</p><div class="acts"><button class="btn" data-close>Done</button></div></div>`;
+  };
+}
+
+$("#sf").addEventListener("submit",e=>{e.preventDefault();if(!validDates())return toast("Check-out must be after check-in.");render();$("#rooms").scrollIntoView({behavior:"smooth"})});
+["ci","co","gu"].forEach(i=>$("#"+i).addEventListener("change",()=>{if(i==="ci"&&$("#co").value<=$("#ci").value)$("#co").value=iso(add($("#ci").value,1));render()}));
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.t){filter=t.dataset.t;render()}
+  if(t.dataset.b)openBook(t.dataset.b);
+  if(t.hasAttribute("data-close"))$("#dlg").close();
+  if(t.dataset.x){if(t.dataset.arm===t.dataset.x){const it=mine().find(m=>m.id===t.dataset.x);api("/api/bookings/"+t.dataset.x+"/cancel",{method:"POST",body:JSON.stringify({phone:it&&it.phone})}).then(()=>{setMine(mine().filter(m=>m.id!==t.dataset.x));toast("Booking cancelled.");refresh()}).catch(e=>toast(e.message))}else{t.dataset.arm=t.dataset.x;t.textContent="Tap again to cancel";setTimeout(()=>{t.dataset.arm="";t.textContent="Cancel booking"},3000)}}
+});
+$("#dlg").addEventListener("click",e=>{if(e.target===$("#dlg"))$("#dlg").close()});
+$("#lf").addEventListener("submit",async e=>{e.preventDefault();const id=$("#lid").value.trim().toUpperCase(),phone=$("#lph").value.replace(/\D/g,"");
+  try{const r=await api("/api/bookings/lookup",{method:"POST",body:JSON.stringify({items:[{id,phone}]})});if(!r.bookings.length)return toast("No booking matches that ID and phone.");
+  if(!mine().some(m=>m.id===id))setMine([...mine(),{id,phone}]);$("#lf").reset();await refresh();toast("Booking found.")}catch(x){toast(x.message)}});
+render();refresh();
+</script>
+</body>
+</html>
